@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bethwel Kipng'etich Bor — Telecommunications &amp; Information Engineer</title>
+<meta name="description" content="Portfolio of Bethwel Kipng'etich Bor, Telecommunications and Information Engineering graduate specializing in power transmission, networking and network security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060b14;
+    --bg-soft:#0a1220;
+    --surface:#0e1826;
+    --surface-2:#101d30;
+    --border:rgba(120,180,255,0.14);
+    --border-bright:rgba(0,212,255,0.4);
+    --text:#e9f2fc;
+    --muted:#8ea0bd;
+    --muted-dim:#5f7089;
+    --cyan:#00d4ff;
+    --cyan-dim:#0891b8;
+    --violet:#7c5cff;
+    --amber:#ffb020;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --maxw:1120px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--cyan); color:#03131c; }
+
+  a{ color:inherit; }
+
+  #net-canvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    opacity:0.55;
+    pointer-events:none;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+  }
+
+  .container{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    letter-spacing:-0.01em;
+    font-weight:600;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--cyan);
+    display:inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    background:rgba(6,11,20,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  #signal-progress{
+    position:fixed;
+    top:0; left:0;
+    height:2.5px;
+    width:0%;
+    background:linear-gradient(90deg, var(--cyan), var(--violet));
+    box-shadow:0 0 10px rgba(0,212,255,0.7);
+    z-index:60;
+    transition:width 0.08s linear;
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.03em;
+    text-decoration:none;
+  }
+  .brand-bars{ display:flex; align-items:flex-end; gap:2.5px; height:18px; }
+  .brand-bars span{
+    width:3.5px;
+    background:var(--cyan);
+    border-radius:1px;
+    animation:sig 1.4s ease-in-out infinite;
+    box-shadow:0 0 6px rgba(0,212,255,0.6);
+  }
+  .brand-bars span:nth-child(1){ height:35%; animation-delay:0s; }
+  .brand-bars span:nth-child(2){ height:65%; animation-delay:0.18s; }
+  .brand-bars span:nth-child(3){ height:100%; animation-delay:0.36s; }
+  .brand-bars span:nth-child(4){ height:55%; animation-delay:0.54s; }
+  @keyframes sig{
+    0%,100%{ transform:scaleY(0.55); opacity:0.6; }
+    50%{ transform:scaleY(1); opacity:1; }
+  }
+
+  nav.links{ display:flex; gap:34px; }
+  nav.links a{
+    text-decoration:none;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:0.01em;
+    position:relative;
+    padding:4px 0;
+    transition:color 0.25s ease;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute; left:0; bottom:-2px;
+    width:0; height:1.5px;
+    background:var(--cyan);
+    transition:width 0.25s ease;
+  }
+  nav.links a:hover, nav.links a.active{ color:var(--text); }
+  nav.links a:hover::after, nav.links a.active::after{ width:100%; }
+
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    text-decoration:none;
+    color:var(--bg);
+    background:var(--cyan);
+    padding:9px 16px;
+    border-radius:6px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,212,255,0.35); }
+
+  .menu-btn{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .menu-btn span{ width:22px; height:2px; background:var(--text); border-radius:2px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    padding:140px 0 80px;
+    overflow:hidden;
+  }
+  .radar{
+    position:absolute;
+    top:50%; right:-120px;
+    width:640px; height:640px;
+    transform:translateY(-50%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .radar span{
+    position:absolute;
+    inset:0;
+    border:1px solid rgba(0,212,255,0.16);
+    border-radius:50%;
+    animation:radar-pulse 4.5s ease-out infinite;
+  }
+  .radar span:nth-child(2){ animation-delay:1.1s; }
+  .radar span:nth-child(3){ animation-delay:2.2s; }
+  .radar span:nth-child(4){ animation-delay:3.3s; }
+  @keyframes radar-pulse{
+    0%{ transform:scale(0.3); opacity:0; }
+    12%{ opacity:0.9; }
+    100%{ transform:scale(1); opacity:0; }
+  }
+  .hero-grid{ position:relative; z-index:1; }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:50px;
+    align-items:center;
+  }
+  .hero-kicker{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:0.05em;
+    margin-bottom:22px;
+  }
+  .hero-kicker .cursor{
+    display:inline-block;
+    width:8px; height:15px;
+    background:var(--cyan);
+    margin-left:2px;
+    vertical-align:-2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero h1{
+    font-size:clamp(2rem, 3.6vw, 3.1rem);
+    line-height:1.16;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(100deg, var(--cyan), var(--violet) 90%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    font-size:17px;
+    color:var(--muted);
+    max-width:52ch;
+    margin-bottom:34px;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 24px;
+    border-radius:7px;
+    font-size:14.5px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    border:1px solid transparent;
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{ background:var(--cyan); color:#03131c; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,212,255,0.32); }
+  .btn-ghost{ background:transparent; color:var(--text); border-color:var(--border); }
+  .btn-ghost:hover{ border-color:var(--border-bright); background:rgba(0,212,255,0.06); }
+  .btn .ripple{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.5);
+    transform:scale(0);
+    animation:ripple-anim 0.6s ease-out;
+    pointer-events:none;
+  }
+  @keyframes ripple-anim{ to{ transform:scale(2.6); opacity:0; } }
+
+  .hero-stats{
+    display:flex;
+    gap:34px;
+    font-family:var(--font-mono);
+  }
+  .hero-stats div{ display:flex; flex-direction:column; gap:4px; }
+  .hero-stats .num{ font-size:22px; font-weight:600; color:var(--cyan); }
+  .hero-stats .lbl{ font-size:11.5px; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.08em; }
+
+  /* scope panel */
+  .scope{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px 20px 18px;
+    position:relative;
+  }
+  .scope-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted-dim);
+    margin-bottom:14px;
+    letter-spacing:0.06em;
+  }
+  .scope-dot{ width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); animation:pulse-dot 1.6s ease-in-out infinite; }
+  @keyframes pulse-dot{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  .scope svg{ display:block; width:100%; height:150px; }
+  .scope-foot{
+    display:flex;
+    justify-content:space-between;
+    margin-top:14px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted-dim);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:110px 0; position:relative; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(1.7rem,3vw,2.3rem); }
+  .section-head p{ color:var(--muted); margin-top:14px; font-size:15.5px; }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:60px; align-items:start; }
+  .about-grid p{ color:var(--muted); font-size:15.5px; margin-bottom:16px; }
+  .about-grid p strong{ color:var(--text); font-weight:600; }
+
+  .info-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px 24px;
+  }
+  .info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+  }
+  .info-row:last-child{ border-bottom:none; }
+  .info-row span:first-child{ color:var(--muted-dim); font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; }
+  .info-row span:last-child{ color:var(--text); text-align:right; }
+  .info-link{ text-decoration:none; color:var(--text); border-bottom:1px dashed var(--border-bright); transition:color 0.2s ease, border-color 0.2s ease; }
+  .info-link:hover{ color:var(--cyan); border-color:var(--cyan); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:20px;
+  }
+  .skill-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    transition:border-color 0.3s ease, transform 0.35s cubic-bezier(.2,.9,.3,1), box-shadow 0.35s ease;
+  }
+  .skill-card::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:12px;
+    padding:1px;
+    background:conic-gradient(from var(--ang,0deg), transparent 0%, var(--cyan) 12%, transparent 26%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:0;
+    transition:opacity 0.3s ease;
+    z-index:0;
+    animation:spin-border 3.2s linear infinite paused;
+  }
+  .skill-card:hover::before{ opacity:1; animation-play-state:running; }
+  @keyframes spin-border{ to{ --ang:360deg; } }
+  .skill-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(0,212,255,0.08), transparent 60%);
+    opacity:0;
+    transition:opacity 0.3s ease;
+    z-index:0;
+    pointer-events:none;
+  }
+  .skill-card:hover::after{ opacity:1; }
+  .skill-card:hover{ border-color:var(--border-bright); transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,20,40,0.45), 0 0 0 1px rgba(0,212,255,0.08); }
+  .skill-card > *{ position:relative; z-index:1; }
+  .skill-card h3{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:13.5px;
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--cyan);
+    margin-bottom:16px;
+  }
+  .sig-meter{ display:flex; align-items:flex-end; gap:2.5px; height:13px; }
+  .sig-meter span{ width:3px; border-radius:1px; background:var(--border); transition:background 0.4s ease; }
+  .sig-meter span:nth-child(1){ height:30%; }
+  .sig-meter span:nth-child(2){ height:55%; }
+  .sig-meter span:nth-child(3){ height:75%; }
+  .sig-meter span:nth-child(4){ height:100%; }
+  .skill-card:hover .sig-meter span{ background:var(--cyan); animation:sig 1.2s ease-in-out infinite; }
+  .skill-card:hover .sig-meter span:nth-child(1){ animation-delay:0s; }
+  .skill-card:hover .sig-meter span:nth-child(2){ animation-delay:0.15s; }
+  .skill-card:hover .sig-meter span:nth-child(3){ animation-delay:0.3s; }
+  .skill-card:hover .sig-meter span:nth-child(4){ animation-delay:0.45s; }
+  .skill-item{ margin-bottom:13px; }
+  .skill-item:last-child{ margin-bottom:0; }
+  .skill-item-top{ display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px; }
+  .skill-item-top span:last-child{ color:var(--muted-dim); font-family:var(--font-mono); font-size:11.5px; }
+  .bar-track{ height:5px; background:var(--bg-soft); border-radius:4px; overflow:hidden; position:relative; }
+  .bar-fill{
+    height:100%;
+    border-radius:4px;
+    width:0%;
+    background:linear-gradient(90deg, var(--cyan), var(--violet));
+    transition:width 1.1s cubic-bezier(.22,.9,.3,1);
+    position:relative;
+  }
+  .bar-fill::after{
+    content:"";
+    position:absolute; top:0; right:0; bottom:0;
+    width:14px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.55));
+    filter:blur(1px);
+    opacity:0;
+    transition:opacity 0.3s ease;
+  }
+  .skill-card:hover .bar-fill::after{ opacity:1; animation:sweep 1.6s ease-in-out infinite; }
+  @keyframes sweep{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(-6px); } }
+
+  .comp-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:44px; }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    padding:8px 14px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    color:var(--muted);
+    background:var(--surface);
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; padding-left:34px; }
+  .timeline::before{
+    content:"";
+    position:absolute; left:5px; top:6px; bottom:6px;
+    width:1.5px;
+    background:linear-gradient(var(--cyan), transparent 95%);
+    opacity:0.4;
+  }
+  .timeline::after{
+    content:"";
+    position:absolute; left:2px; top:6px;
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);
+    animation:packet-flow 3.5s linear infinite;
+  }
+  @keyframes packet-flow{
+    0%{ top:6px; opacity:0; }
+    8%{ opacity:1; }
+    92%{ opacity:1; }
+    100%{ top:calc(100% - 10px); opacity:0; }
+  }
+  .t-item{ position:relative; padding-bottom:44px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-dot{
+    position:absolute; left:-34px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--cyan);
+  }
+  .t-item.current .t-dot{
+    background:var(--cyan);
+    box-shadow:0 0 0 4px rgba(0,212,255,0.18);
+    animation:pulse-dot 1.6s ease-in-out infinite;
+  }
+  .t-when{ font-family:var(--font-mono); font-size:12px; color:var(--muted-dim); margin-bottom:6px; letter-spacing:0.03em; }
+  .t-role{ font-size:17px; font-weight:600; margin-bottom:3px; }
+  .t-org{ font-size:14px; color:var(--cyan-dim); margin-bottom:10px; }
+  .t-desc{ color:var(--muted); font-size:14.5px; max-width:56ch; }
+  .t-desc ul{ margin-top:8px; padding-left:18px; }
+  .t-desc li{ margin-bottom:4px; }
+  .tag-current{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--bg);
+    background:var(--cyan);
+    padding:2px 8px;
+    border-radius:10px;
+    margin-left:10px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    vertical-align:2px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:22px;
+  }
+  .proj-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px;
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .proj-card::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 85% -10%, rgba(0,212,255,0.14), transparent 55%);
+    opacity:0;
+    transition:opacity 0.3s ease;
+  }
+  .proj-card:hover{ transform:translateY(-4px); border-color:var(--border-bright); }
+  .proj-card:hover::before{ opacity:1; }
+  .proj-icon{
+    width:42px; height:42px;
+    border-radius:10px;
+    background:var(--bg-soft);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+    color:var(--cyan);
+    transition:transform 0.35s cubic-bezier(.2,.9,.3,1), box-shadow 0.35s ease, background 0.35s ease;
+  }
+  .proj-card:hover .proj-icon{
+    transform:scale(1.12) rotate(-4deg);
+    background:rgba(0,212,255,0.14);
+    box-shadow:0 0 0 6px rgba(0,212,255,0.08);
+  }
+  .proj-card h3{ font-size:16.5px; margin-bottom:8px; }
+  .proj-card p{ color:var(--muted); font-size:14px; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .edu-card{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:12px;
+    padding:22px;
+  }
+  .edu-card .yr{ font-family:var(--font-mono); font-size:12px; color:var(--cyan); margin-bottom:8px; }
+  .edu-card h3{ font-size:16px; margin-bottom:4px; }
+  .edu-card .school{ color:var(--muted); font-size:13.5px; margin-bottom:10px; }
+  .edu-card .grade{ font-family:var(--font-mono); font-size:12px; color:var(--muted-dim); border-top:1px solid var(--border); padding-top:10px; }
+
+  /* ---------- REFEREES ---------- */
+  .ref-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .ref-card{ border:1px solid var(--border); border-radius:12px; padding:18px 20px; background:var(--surface); }
+  .ref-card h4{ font-size:14.5px; margin-bottom:4px; }
+  .ref-card .role{ color:var(--cyan-dim); font-size:12.5px; margin-bottom:10px; }
+  .ref-card .cline{ font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:3px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:56px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-panel::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(0,212,255,0.12), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(124,92,255,0.12), transparent 45%);
+  }
+  .contact-panel > *{ position:relative; z-index:1; }
+  .contact-panel h2{ font-size:clamp(1.6rem,3.4vw,2.3rem); margin-bottom:16px; }
+  .contact-panel p{ color:var(--muted); max-width:50ch; margin:0 auto 30px; font-size:15.5px; }
+  .contact-links{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  .status-line{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:12px; color:var(--muted-dim);
+    margin-top:30px;
+  }
+  .status-line .dot{ width:7px; height:7px; border-radius:50%; background:#3ddc84; box-shadow:0 0 8px #3ddc84; }
+
+  footer{
+    padding:36px 0 44px;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--muted-dim);
+    border-top:1px solid var(--border);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; }
+    nav.links, .nav-cta{ display:none; }
+    .menu-btn{ display:flex; }
+    nav.links.open{
+      display:flex;
+      flex-direction:column;
+      position:absolute;
+      top:100%; left:0; right:0;
+      background:var(--bg-soft);
+      border-bottom:1px solid var(--border);
+      padding:18px 28px 24px;
+      gap:16px;
+    }
+  }
+  @media (max-width:520px){
+    section{ padding:80px 0; }
+    .hero{ padding-top:120px; }
+    .contact-panel{ padding:36px 20px; }
+    .hero-stats{ gap:22px; flex-wrap:wrap; }
+  }
+
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<canvas id="net-canvas"></canvas>
+<div id="signal-progress"></div>
+
+<div class="wrap">
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-bars"><span></span><span></span><span></span><span></span></span>
+        B. BOR
+      </a>
+      <nav class="links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Highlights</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="radar"><span></span><span></span><span></span><span></span></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker"><span id="roleWord">TELECOMMUNICATIONS ENGINEER</span><span class="cursor"></span></div>
+          <h1>Bethwel Kipng'etich Bor — powering the<br><span class="accent">grid, the network, the team.</span></h1>
+          <p class="lead">Telecommunications and Information Engineering graduate from Dedan Kimathi University of Technology, with hands-on experience in power transmission, networking and student leadership. I turn technical knowledge and teamwork into results that hold up under deadlines.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View highlights</a>
+            <a href="#contact" class="btn btn-ghost">Establish connection</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="num">2026</span><span class="lbl">Graduation</span></div>
+            <div><span class="num">2</span><span class="lbl">Industrial attachments</span></div>
+            <div><span class="num">Chair</span><span class="lbl">Student association</span></div>
+            <div><span class="num">Nyeri</span><span class="lbl">Based in Kenya</span></div>
+          </div>
+        </div>
+
+        <div class="scope">
+          <div class="scope-head">
+            <span>LIVE SIGNAL TRACE</span>
+            <span class="scope-dot"></span>
+          </div>
+          <svg viewBox="0 0 400 150" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#7c5cff"/>
+              </linearGradient>
+            </defs>
+            <path id="wavePath" d="M0,75 Q25,20 50,75 T100,75 T150,75 T200,75 T250,75 T300,75 T350,75 T400,75"
+              fill="none" stroke="url(#waveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="scope-foot">
+            <span>CH.01 · 2.4GHz</span>
+            <span>SNR 38dB</span>
+            <span>LOCKED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="eyebrow">About</div>
+        <div class="about-grid">
+          <div>
+            <p><strong>Telecommunications and Information Engineering graduate</strong> of Dedan Kimathi University of Technology, hardworking and easily adaptable, with strong communication skills and a track record of working within deadlines — with minimal supervision, and at times with none at all.</p>
+            <p>My industrial attachments took me from the power side of telecoms — low and high voltage transmission, and power line and grid maintenance at Ganto Enterprise — to the systems side, running generator load tests and working with networking, receivers and transmitters at Sayare Media.</p>
+            <p>Outside the technical work, I was elected Chairperson of the Nandi County Students Association, coordinating fellow students and organizing activities that brought the community together — a role that put my leadership and team-building skills into daily practice.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-row"><span>Location</span><span>Nyeri, Kenya</span></div>
+            <div class="info-row"><span>Field</span><span>Telecom &amp; Info Engineering</span></div>
+            <div class="info-row"><span>Status</span><span>Graduating June 2026</span></div>
+            <div class="info-row"><span>Leadership</span><span>Chair, Nandi County Students Assoc.</span></div>
+            <div class="info-row"><span>Email</span><span><a href="mailto:kipngetichbethuel01@gmail.com" class="info-link">kipngetichbethuel01@gmail.com</a></span></div>
+            <div class="info-row"><span>Phone</span><span><a href="tel:+254793508450" class="info-link">0793 508 450</a></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="eyebrow">Skills</div>
+          <h2>From the power line to the network line</h2>
+          <p>Core competencies spanning power transmission, networking, security and simulation tooling.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Power Systems <span class="sig-meter"><span></span><span></span><span></span><span></span></span></h3>
+            <div class="skill-item"><div class="skill-item-top"><span>Low &amp; High Voltage Transmission</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+            <div class="skill-item"><div class="skill-item-top"><span>Power Line &amp; Grid Maintenance</span><span>82%</span></div><div class="bar-track"><div class="bar-fill" data-w="82"></div></div></div>
+            <div class="skill-item"><div class="skill-item-top"><span>Generator Load Testing</span><span>78%</span></div><div class="bar-track"><div class="bar-fill" data-w="78"></div></div></div>
+          </div>
+          <div class="skill-card">
+            <h3>Networking &amp; Security <span class="sig-meter"><span></span><span></span><span></span><span></span></span></h3>
+            <div class="skill-item"><div class="skill-item-top"><span>Networking</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+            <div class="skill-item"><div class="skill-item-top"><span>Network Security &amp; Cryptography</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+            <div class="skill-item"><div class="skill-item-top"><span>Receivers &amp; Transmitters</span><span>78%</span></div><div class="bar-track"><div class="bar-fill" data-w="78"></div></div></div>
+          </div>
+          <div class="skill-card">
+            <h3>Simulation &amp; Tools <span class="sig-meter"><span></span><span></span><span></span><span></span></span></h3>
+            <div class="skill-item"><div class="skill-item-top"><span>Proteus</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+            <div class="skill-item"><div class="skill-item-top"><span>MATLAB</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+            <div class="skill-item"><div class="skill-item-top"><span>Q-Spice</span><span>78%</span></div><div class="bar-track"><div class="bar-fill" data-w="78"></div></div></div>
+          </div>
+        </div>
+
+        <div class="comp-row">
+          <span class="chip">Good communication skills</span>
+          <span class="chip">Teamwork</span>
+          <span class="chip">Excellent time management</span>
+          <span class="chip">Problem-solving</span>
+          <span class="chip">Leadership</span>
+          <span class="chip">Creative thinking</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="eyebrow">Experience</div>
+          <h2>From the grid to the student body</h2>
+          <p>Hands-on time with power infrastructure, broadcast networking systems and student leadership.</p>
+        </div>
+        <div class="timeline">
+
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-when">DECEMBER 2024 — 2025</div>
+            <div class="t-role">Chairperson</div>
+            <div class="t-org">Nandi County Students Association — Nyeri, Kenya</div>
+            <div class="t-desc">Elected to lead the association, coordinating discussion of issues affecting students at the institution and organizing activities that brought members together with the support of fellow officials.</div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-when">2025 (FEB — MAY)</div>
+            <div class="t-role">Attaché</div>
+            <div class="t-org">Ganto Enterprise Limited — Nyeri, Kenya</div>
+            <div class="t-desc">Final industrial attachment, focused on low and high voltage transmission, and the maintenance of power lines and the grid.</div>
+          </div>
+
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-when">2024</div>
+            <div class="t-role">Attaché</div>
+            <div class="t-org">Sayare Media — Eldoret, Kenya</div>
+            <div class="t-desc">
+              Put classroom theory into practice, working across:
+              <ul>
+                <li>Generator load testing</li>
+                <li>Networking</li>
+                <li>Receivers</li>
+                <li>Transmitters</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="eyebrow">Highlights</div>
+          <h2>Where the technical work has taken me</h2>
+          <p>Power infrastructure, broadcast networking, circuit simulation and student leadership.</p>
+        </div>
+        <div class="proj-grid">
+
+          <div class="proj-card">
+            <div class="proj-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            </div>
+            <h3>Power Transmission &amp; Grid Maintenance</h3>
+            <p>Worked on low and high voltage transmission lines and grid upkeep during attachment at Ganto Enterprise Limited.</p>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
+            </div>
+            <h3>Broadcast Networking &amp; Transmission</h3>
+            <p>Hands-on practice with generator load testing, networking, receivers and transmitters at Sayare Media.</p>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="16" r="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <h3>Network Security &amp; Cryptography</h3>
+            <p>Applied coursework and practical understanding of securing networks and cryptographic principles.</p>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M9 10l2 2 4-4"/></svg>
+            </div>
+            <h3>Circuit Simulation</h3>
+            <p>Proficient with Proteus, MATLAB and Q-Spice for designing and testing circuits before real-world builds.</p>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a6 6 0 016-6h2a6 6 0 016 6v1"/><circle cx="18" cy="8" r="2.2"/><path d="M15.5 14.2A5 5 0 0122 19v1"/></svg>
+            </div>
+            <h3>Student Leadership</h3>
+            <p>Elected Chairperson of the Nandi County Students Association, coordinating peers and organizing community activities.</p>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3L22 9.3l-5 4.9 1.2 7-6.2-3.3L5.8 21.2 7 14.2 2 9.3l7.1-1z"/></svg>
+            </div>
+            <h3>Innovation Club Member</h3>
+            <p>Active member of the Innovation Club at Dedan Kimathi University of Technology.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="eyebrow">Education</div>
+          <h2>Academic background</h2>
+        </div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="yr">2021 — 2026</div>
+            <h3>BSc. Telecommunications &amp; Information Engineering</h3>
+            <div class="school">Dedan Kimathi University of Technology — Nyeri, Kenya</div>
+            <div class="grade">Graduation: 12 June 2026 · Member, Innovation Club</div>
+          </div>
+          <div class="edu-card">
+            <div class="yr">KCSE</div>
+            <h3>Kenya Certificate of Secondary Education</h3>
+            <div class="school">Kapsabet Boys High School — Kapsabet, Kenya</div>
+            <div class="grade">Mean Grade: B+ · 2017 — 2020</div>
+          </div>
+          <div class="edu-card">
+            <div class="yr">KCPE</div>
+            <h3>Kenya Certificate of Primary Education</h3>
+            <div class="school">St Mathews Primary — Nandi, Kenya</div>
+            <div class="grade">389 Marks · 2008 — 2016</div>
+          </div>
+        </div>
+
+        <div class="comp-row" style="margin-top:36px;">
+          <span class="chip">Reading</span>
+          <span class="chip">Hiking</span>
+          <span class="chip">Playing football</span>
+          <span class="chip">Traveling</span>
+          <span class="chip">Watching</span>
+          <span class="chip">Listening to music</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="referees">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="eyebrow">Referees</div>
+          <h2>People who can vouch for the work</h2>
+        </div>
+        <div class="ref-grid">
+          <div class="ref-card">
+            <h4>Dr. Edwell Tafara</h4>
+            <div class="role">COD, Electrical &amp; Electronics Department — DeKUT</div>
+            <div class="cline">edwell.tarafa@dkut.ac.ke</div>
+          </div>
+          <div class="ref-card">
+            <h4>Mrs. Susan Kisengeu</h4>
+            <div class="role">Lecturer, Electrical &amp; Electronics Department — DeKUT</div>
+            <div class="cline">kisengeu.susan@dkut.ac.ke</div>
+          </div>
+          <div class="ref-card">
+            <h4>Mrs. Margaret Wandera</h4>
+            <div class="role">General Manager, Sayare Media — Eldoret</div>
+            <div class="cline">info@sayare.co.ke</div>
+            <div class="cline">0712 178 748</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="contact-panel">
+          <div class="eyebrow" style="justify-content:center;">Contact</div>
+          <h2>Let's establish a connection</h2>
+          <p>Open to roles and collaborations in power systems, telecommunications and network engineering — remote or on-site.</p>
+          <div class="contact-links">
+            <a href="mailto:kipngetichbethuel01@gmail.com" class="btn btn-primary" id="connectBtn"><span id="connectLabel">Email me</span></a>
+            <a href="tel:+254793508450" class="btn btn-ghost">Call 0793 508 450</a>
+          </div>
+          <div class="status-line"><span class="dot"></span> Currently based in Nyeri, Kenya · Open to opportunities</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Bethwel Kipng'etich Bor. Signal locked, ready to build.</div>
+  </footer>
+
+</div>
+
+<script>
+  // ---- Mobile menu ----
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ---- Active nav link on scroll ----
+  const sections = document.querySelectorAll('main section[id]');
+  const navA = document.querySelectorAll('nav.links a');
+  const setActive = () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.4) current = sec.id;
+    });
+    navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  };
+  window.addEventListener('scroll', setActive);
+
+  // ---- Reveal on scroll ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        // trigger skill bars if present
+        en.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w + '%';
+        });
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---- Live oscilloscope waveform ----
+  const wavePath = document.getElementById('wavePath');
+  let t = 0;
+  function animateWave(){
+    t += 0.045;
+    const points = [];
+    const w = 400, steps = 40;
+    for(let i=0;i<=steps;i++){
+      const x = (w/steps)*i;
+      const y = 75 + Math.sin(i*0.5 + t) * 22 * Math.exp(-Math.pow((i-steps/2)/steps,2)*1.5) + Math.sin(i*1.3 + t*1.7) * 6;
+      points.push([x,y]);
+    }
+    let d = `M${points[0][0]},${points[0][1]} `;
+    for(let i=1;i<points.length-1;i++){
+      const [x0,y0] = points[i];
+      const [x1,y1] = points[i+1];
+      const mx = (x0+x1)/2, my = (y0+y1)/2;
+      d += `Q${x0},${y0} ${mx},${my} `;
+    }
+    wavePath.setAttribute('d', d);
+    requestAnimationFrame(animateWave);
+  }
+  animateWave();
+
+  // ---- Background network canvas ----
+  const canvas = document.getElementById('net-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes = [];
+  const NODE_COUNT = 46;
+  const LINK_DIST = 150;
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = document.documentElement.scrollHeight;
+  }
+  window.addEventListener('resize', () => { resize(); initNodes(); });
+
+  function initNodes(){
+    nodes = [];
+    for(let i=0;i<NODE_COUNT;i++){
+      nodes.push({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        vx: (Math.random()-0.5)*0.25,
+        vy: (Math.random()-0.5)*0.25,
+        r: Math.random()*1.6 + 1
+      });
+    }
+  }
+
+  function drawNet(){
+    ctx.clearRect(0,0,W,H);
+    for(const n of nodes){
+      n.x += n.vx; n.y += n.vy;
+      if(n.x < 0 || n.x > W) n.vx *= -1;
+      if(n.y < 0 || n.y > H) n.vy *= -1;
+    }
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist < LINK_DIST){
+          ctx.strokeStyle = `rgba(0,212,255,${(1 - dist/LINK_DIST)*0.16})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    for(const n of nodes){
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(0,212,255,0.55)';
+      ctx.fill();
+    }
+    requestAnimationFrame(drawNet);
+  }
+
+  resize();
+  initNodes();
+  drawNet();
+  window.addEventListener('load', () => { resize(); initNodes(); });
+
+  // ---- Scroll signal-strength progress bar ----
+  const progressBar = document.getElementById('signal-progress');
+  function updateProgress(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress);
+  updateProgress();
+
+  // ---- Rotating role words in hero ----
+  const roles = ['TELECOMMUNICATIONS ENGINEER', 'POWER TRANSMISSION', 'NETWORK SECURITY', 'STUDENT LEADER'];
+  const roleEl = document.getElementById('roleWord');
+  let roleIdx = 0;
+  function cycleRole(){
+    roleEl.style.opacity = '0';
+    setTimeout(() => {
+      roleIdx = (roleIdx + 1) % roles.length;
+      roleEl.textContent = roles[roleIdx];
+      roleEl.style.opacity = '1';
+    }, 350);
+  }
+  roleEl.style.transition = 'opacity 0.35s ease';
+  setInterval(cycleRole, 2600);
+
+  // ---- Ripple + magnetic effect on buttons ----
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.style.position = btn.style.position || 'relative';
+    btn.addEventListener('click', function(e){
+      const rect = btn.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+    btn.addEventListener('mousemove', function(e){
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width/2) * 0.12;
+      const y = (e.clientY - rect.top - rect.height/2) * 0.28;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    btn.addEventListener('mouseleave', function(){ btn.style.transform = ''; });
+  });
+
+  // ---- "Connecting..." handshake animation before opening mail draft ----
+  const connectBtn = document.getElementById('connectBtn');
+  const connectLabel = document.getElementById('connectLabel');
+  if (connectBtn) {
+    connectBtn.addEventListener('click', function(e){
+      if (connectBtn.dataset.connecting) { return; }
+      e.preventDefault();
+      connectBtn.dataset.connecting = '1';
+      const mailHref = connectBtn.getAttribute('href');
+      const steps = ['Connecting…', 'Handshake OK', 'Opening draft…'];
+      let i = 0;
+      connectLabel.textContent = steps[i];
+      const iv = setInterval(() => {
+        i++;
+        if (i < steps.length) {
+          connectLabel.textContent = steps[i];
+        } else {
+          clearInterval(iv);
+          window.location.href = mailHref;
+          setTimeout(() => {
+            connectLabel.textContent = 'Email me';
+            delete connectBtn.dataset.connecting;
+          }, 1200);
+        }
+      }, 480);
+    });
+  }
+</script>
+
+</body>
+</html>
